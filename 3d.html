@@ -566,8 +566,7 @@ function osc(type,f0,f1,vol,dur,delay=0){
   g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(master);o.start(t);o.stop(t+dur+.05);
 }
 function noise(dur,vol,ftype,f0,f1){
-  if(!AC)return;const t=AC.currentTime,len=AC.sampleRate*dur,buf=AC.createBuffer(1,len,AC.sampleRate),d=buf.getChannelData(0);
-  for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2);
+  if(!AC)return;const t=AC.currentTime,len=AC.sampleRate*dur|0,C=noise.c||(noise.c={});let buf=C[len];if(!buf){buf=C[len]=AC.createBuffer(1,len,AC.sampleRate);const d=buf.getChannelData(0);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2)}
   const s=AC.createBufferSource();s.buffer=buf;const f=AC.createBiquadFilter();f.type=ftype;f.frequency.setValueAtTime(f0,t);if(f1)f.frequency.exponentialRampToValueAtTime(f1,t+dur);
   const g=AC.createGain();g.gain.value=vol;s.connect(f);f.connect(g);g.connect(master);s.start(t);
 }
@@ -1519,18 +1518,19 @@ function setQual(q){
 $('qual').onclick=()=>{if(qAuto){qAuto=false;SAVE.q=2;setQual(2)}else if(QUAL>0){SAVE.q=QUAL-1;setQual(QUAL-1)}else{qAuto=true;SAVE.q=null;setQual(2)}persist();$('qual').blur()};
 /* 先微調解析度，還是不夠快才降畫質；升回去後若又掉幀就不再升 */
 function watchFps(raw){
-  if(qFix||!glOK||!st.running||document.hidden||raw>2)return;if(resHold>0){resHold-=raw;fpsN=fpsT=0;return}
-  fpsN++;fpsT+=raw;if(fpsT<1.5)return;const f=fpsN/fpsT;fpsN=fpsT=0;
-  if(f<48){resOk=0;if(resUp>0)resUp=-1;if(resK>.62){resK=Math.max(.6,resK*(f<34?.75:.87));resize();resHold=.6}else if(qAuto&&QUAL>0&&f<40){resK=.85;setQual(QUAL-1);resHold=2}}
-  else if(f>56&&resK<1&&resUp>=0&&++resOk>=6){resOk=0;resUp=1;resK=Math.min(1,resK*1.12);resize();resHold=.6}
+  if(qFix||!glOK||!st.running||document.hidden||raw>2)return;const bz=st.ph.roll>0||st.ghost&&st.ghost.ch&&st.ghost.ch.phase===1;if(resHold>0){resHold-=raw;fpsN=fpsT=0;return}
+  fpsN++;fpsT+=raw;if(fpsT<1.5||bz)return;const f=fpsN/fpsT;fpsN=fpsT=0;
+  if(f<48){resOk=0;if(resUp>0)resUp=-1;if(resK>.62){resK=Math.max(.6,resK*(f<34?.75:.87));applyRes();resHold=.6}else if(qAuto&&QUAL>0&&f<40){resK=.85;setQual(QUAL-1);resHold=2}}
+  else if(f>56&&resK<1&&resUp>=0&&++resOk>=6){resOk=0;resUp=1;resK=Math.min(1,resK*1.12);applyRes();resHold=.6}
 }
 let baseFov=60;
-function buildStatic(){if(!glOK)return;buildScene(st.scene);initTex(world);precompile(scene3);warm(st.scene);resHold=3}
+function buildStatic(){if(!glOK)return;buildScene(st.scene);initTex(world);for(let i=0;i<3;i++)zoneMesh(i);initTex(scene3);precompile(scene3);warm(st.scene);resHold=3}
+function applyRes(){renderer.setPixelRatio(baseDpr(QUAL)*resK);renderer.setSize(FW,H,false);const v=renderer.getDrawingBufferSize(new THREE.Vector2());post.size(v.x,v.y)}
 function resize(){
   DPR=Math.min(devicePixelRatio||1,2);FW=innerWidth;H=innerHeight;W=FW;
   MODE=(FW>=900&&FW>H*1.25)?'desk':'port';document.body.dataset.mode=MODE;
   cv.width=FW*DPR;cv.height=H*DPR;
-  if(glOK){renderer.setPixelRatio(baseDpr(QUAL)*resK);renderer.setSize(FW,H,false);camera.aspect=FW/H;camera.fov=baseFov=FW/H<1?74:60;camera.setViewOffset(FW,H,0,Math.round(H*(MODE==='desk'?.1:.17)),FW,H);camera.updateProjectionMatrix();const v=renderer.getDrawingBufferSize(new THREE.Vector2());post.size(v.x,v.y)}
+  if(glOK){applyRes();camera.aspect=FW/H;camera.fov=baseFov=FW/H<1?74:60;camera.setViewOffset(FW,H,0,Math.round(H*(MODE==='desk'?.1:.17)),FW,H);camera.updateProjectionMatrix();}
   fitPhrases();
 }
 
@@ -1680,7 +1680,7 @@ function renderZones(t){
 }
 
 /* —— 每幀同步 3D —— */
-const camF={x:0,z:5},_tgt=new THREE.Vector3();let shN=0;
+let camK=15;const camF={x:0,z:5},_tgt=new THREE.Vector3();let shN=0;
 function render3D(dt){
   if(QUAL>0&&(shN++&1)===0)renderer.shadowMap.needsUpdate=true;
   const t=st.t,P=st.pl,g=st.ghost;
@@ -1754,7 +1754,7 @@ function render3D(dt){
   partPts.geometry.attributes.position.needsUpdate=true;partPts.geometry.attributes.color.needsUpdate=true;
   // 鏡頭
   if(!st.running){camYaw+=dt*.08}
-  const fx=P.x-camF.x,fz=P.z-camF.z;if(fx*fx+fz*fz>16){camF.x=P.x;camF.z=P.z}else{const q=1-Math.exp(-dt*(h.roll>0?8:15));camF.x+=fx*q;camF.z+=fz*q}
+  const fx=P.x-camF.x,fz=P.z-camF.z;if(fx*fx+fz*fz>16){camF.x=P.x;camF.z=P.z}else{camK=lerp(camK,h.roll>0?9:15,1-Math.exp(-dt*(h.roll>0?20:3)));const q=1-Math.exp(-dt*camK);camF.x+=fx*q;camF.z+=fz*q}
   const fv=baseFov+(h.roll>0?5*Math.sin(PI*(1-h.roll/ROLL_T)):0);if(Math.abs(camera.fov-fv)>.02){camera.fov=lerp(camera.fov,fv,Math.min(1,dt*16));camera.updateProjectionMatrix()}
   const ox=Math.cos(camYaw)*1.05,oz=-Math.sin(camYaw)*1.05;  // 過肩視角：鏡頭偏右，道士不擋住前方
   const tgt=_tgt.set(camF.x+ox,1.55,camF.z+oz),cp=Math.cos(camPitch);
@@ -1792,7 +1792,7 @@ function drawWords(dt){
 /* ================= 應急手段：桃木劍・糯米・翻滾・掙脫 ================= */
 const RICE_MAX=3,SW_R=4.1,RICE_R=9;
 const newPh=()=>({sta:100,rice:RICE_MAX,sw:0,swDir:1,hit:false,roll:0,rx:0,rz:0,back:false,buf:0,land:0,thr:0,ang:0});
-st.ph=newPh();st.grab=null;st.hs=0;st.slow=0;
+st.ph=newPh();st.grab=null;st.hs=0;
 const ROLL_T=.5,ROLL_COST=25,rollInv=()=>st.ph.roll>.07;
 function note(s){$('mvhint').textContent=s;moveHint()}
 function canAct(){
@@ -1847,7 +1847,7 @@ function hurt(){
 }
 /* 險避：翻滾穿過撲擊 */
 function perfectDodge(g){
-  st.dodge++;st.score+=80;updScore();floatRate('險避','+80');st.slow=.38;st.ph.sta=Math.min(100,st.ph.sta+20);g.stun=Math.max(g.stun||0,.7);bell(1040,.16,1.1);
+  st.dodge++;st.score+=80;updScore();floatRate('險避','+80');st.ph.sta=Math.min(100,st.ph.sta+20);g.stun=Math.max(g.stun||0,.7);bell(1040,.16,1.1);
   g.dist=Math.min(1,g.dist+.04);const P=st.pl;for(let i=0;i<26;i++){const a=i/26*TAU;emit(P.x+Math.cos(a)*.5,.7,P.z+Math.sin(a)*.5,Math.cos(a)*5,.6,Math.sin(a)*5,.55,[1.9,1.5,.6])}
 }
 function endGrab(){st.grab=null;$('grab').classList.remove('show')}
@@ -2004,7 +2004,7 @@ const FAKE='妖魅魍魎幻惑迷亂冥煞魘蠱';
 /* ================= 主迴圈 ================= */
 let last=performance.now(),cvOn=true;
 function frame(now){
-  const raw=(now-last)/1000;last=now;watchFps(raw);let dt=Math.min(.05,raw);if(st.hs>0){st.hs-=dt;dt*=.06}else if(st.slow>0){st.slow-=dt;dt*=.35}st.t+=dt;
+  const raw=(now-last)/1000;last=now;watchFps(raw);let dt=Math.min(.05,raw);if(st.hs>0){st.hs-=dt;dt*=.06}st.t+=dt;
   update(dt);
   st.shake=Math.max(0,st.shake-dt*1.6);st.flash=Math.max(0,st.flash-dt*1.8);
   if(glOK){render3D(dt);updateOverlays()}
@@ -2084,7 +2084,7 @@ renderPhys();
 requestAnimationFrame(frame);
 window.__g={chase,strike,st,ORDER,DEF,CHAPTERS,onHeard,spawn,newGame,endGame,fitPhrases,keys,
   setScene:s=>{st.scene=s;buildStatic()},cam:(y,p)=>{if(y!=null)camYaw=y;if(p!=null)camPitch=p;return[camYaw,camPitch]},
-  swing,throwRice,roll,hurt,struggle,setQual,setDist,tick:n=>{for(let i=0;i<n;i++)update(1/30)},U_DIS,cd:v=>camDist=v,port:(m,k)=>window.__port=k,renderer:()=>renderer,world:()=>world,scene:()=>scene3,glOK:()=>glOK,WARM,res:()=>[QUAL,resK]};
+  swing,throwRice,roll,hurt,struggle,setQual,setDist,tick:n=>{for(let i=0;i<n;i++)update(1/30)},U_DIS,cd:v=>camDist=v,port:(m,k)=>window.__port=k,renderer:()=>renderer,world:()=>world,scene:()=>scene3,glOK:()=>glOK,WARM,camera:()=>camera,res:()=>[QUAL,resK]};
 })();
 
 </script>
