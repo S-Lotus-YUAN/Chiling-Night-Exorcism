@@ -42,4 +42,4 @@
 內建 [LXGW WenKai TC（霞鶩文楷）](https://github.com/lxgw/LxgwWenKai)子集，採 SIL OFL 授權，位於 `fonts/`，不依賴外部字型服務。
 
 
-3D 版使用 [three.js](https://threejs.org/) r160（MIT，已隨附於 `vendor/`）。
+3D 版使用 [three.js](https://threejs.org/) r160（MIT，已隨附於 `vendor/`）。角色貼圖放在 `art/`，遊玩時依章節載入。
