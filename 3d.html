@@ -268,6 +268,92 @@ body[data-mode=desk] #banner h2{font-size:56px}
 body[data-mode=desk] #banner p{font-size:17px}
 body[data-mode=desk] #banner .tip{font-size:15px}
 body[data-mode=desk] #rate b{font-size:44px}
+/* ---------- 手機觸控 ---------- */
+body.touch .kb,body:not(.touch) .tc{display:none!important}
+#gl{touch-action:none}
+#joy{position:fixed;left:calc(74px + env(safe-area-inset-left));bottom:calc(var(--jb) + 4px);z-index:6;width:0;height:0;display:none;pointer-events:none;opacity:.55;transition:opacity .2s}
+#joy::before{content:'';position:absolute;left:-54px;top:-54px;width:108px;height:108px;border-radius:50%;border:2px solid #f2c35b88;background:radial-gradient(circle,rgba(20,10,6,.2),rgba(20,10,6,.55));box-shadow:0 0 0 1px #0008}
+#knob{position:absolute;left:-24px;top:-24px;width:48px;height:48px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#f3df9a,#b07a2e 70%,#6a3d14);box-shadow:0 2px 10px #000a}
+#joy.on{opacity:.95}
+#joy.run::before{border-color:#ffd86a;box-shadow:0 0 18px #ff9a2a}
+body.touch{--jb:calc(var(--dk,230px) + 66px);--pb:calc(var(--dk,230px) + 10px);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+body.touch.playing #joy{display:block}
+body.touch #typed{-webkit-user-select:text;user-select:text;font-size:16px;padding:6px 10px}
+body.touch #dock{pointer-events:none}
+body.touch #ctl{pointer-events:auto}
+body.touch #phys{transform:none;left:auto;top:auto;right:calc(12px + env(safe-area-inset-right));bottom:var(--pb);width:164px;height:152px;pointer-events:none}
+body.touch #phys .row{display:block}
+body.touch #phys button{position:absolute;pointer-events:auto;touch-action:none;border-radius:50%;padding:0;border-width:2px;letter-spacing:0;line-height:1.2;box-shadow:0 2px 10px #000a}
+body.touch #phys button.dn{background:#5b1510e6;border-color:#ffd86a;transform:scale(.94)}
+body.touch #pF{right:0;bottom:0;width:82px;height:82px;font-size:17px}
+body.touch #pR{right:4px;bottom:90px;width:62px;height:62px;font-size:14px}
+body.touch #riceN{display:block;font-size:12px;color:#f2c35b}
+body.touch #pC{right:91px;bottom:2px;width:66px;height:66px;font-size:16px}
+body.touch #phys .bar{position:absolute;right:76px;bottom:84px;width:82px;margin:0;height:7px}
+body.touch #phys small{display:block;position:absolute;right:76px;bottom:94px;width:82px;margin:0;text-align:center;text-shadow:0 1px 3px #000}
+body.touch #snd,body.touch #qual{font-size:12px;padding:7px 0 7px 14px;margin-top:0}
+body.touch .ov{justify-content:safe center}
+body.touch #grab{touch-action:none}
+body.touch[data-mode=port] #fuHead{display:none}
+body.touch[data-mode=port] #fuLines{margin-top:6px;flex-flow:row wrap;justify-content:center;gap:2px .8em}
+body.touch[data-mode=port] #fu{padding:12px 16px 8px}
+body.touch[data-mode=desk],body[data-mode=land]{--jb:calc(82px + env(safe-area-inset-bottom));--pb:calc(16px + env(safe-area-inset-bottom))}
+body.touch[data-mode=desk] #kbhint{display:none}
+/* 手機橫拿：符紙縮小放中間，兩側留給拇指 */
+body[data-mode=land] #hud{padding:calc(6px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) 0 calc(16px + env(safe-area-inset-left))}
+body[data-mode=land] #gname{font-size:18px}
+body[data-mode=land] #garrow{top:48px}
+body[data-mode=land] #dock{padding-bottom:calc(6px + env(safe-area-inset-bottom));gap:3px}
+body[data-mode=land] #fu{width:min(46vw,calc(100vw - 372px - env(safe-area-inset-left) - env(safe-area-inset-right)));padding:9px 12px 7px}
+body[data-mode=land] #fuHead,body[data-mode=land] #fuSeal,body[data-mode=land] #fu .cn{display:none}
+body[data-mode=land] #fuLines{flex-flow:row wrap;justify-content:center;gap:0 .9em;margin-top:2px}
+body[data-mode=land] .ph{font-size:clamp(18px,2.9vw,26px)}
+body[data-mode=land] #fuTag{font-size:12px;top:-13px;padding:0 12px}
+body[data-mode=land] #fuSub{font-size:10px;margin-top:0}
+body[data-mode=land] #heard{width:min(46vw,calc(100vw - 372px));font-size:12px;min-height:16px}
+body[data-mode=land] #ctl{width:min(46vw,calc(100vw - 372px - env(safe-area-inset-left) - env(safe-area-inset-right)));gap:6px}
+body[data-mode=land] .btn:not(.big){font-size:12px;padding:5px 9px;letter-spacing:1px}
+body[data-mode=land] #typed{padding:3px 8px}
+body[data-mode=land] #mic{min-width:62px}
+body[data-mode=land] #banner{top:15%}
+body[data-mode=land] #banner h2{font-size:36px}
+body[data-mode=land] #banner p{font-size:14px;margin-top:2px}
+body[data-mode=land] #banner .tip{font-size:13px;margin-top:5px;padding:3px 12px}
+body[data-mode=land] #hush{top:16%}
+body[data-mode=land] #hush b{font-size:50px}
+body[data-mode=land] #grab{top:8%;padding:10px 18px}
+body[data-mode=land] #grab h4{font-size:24px}
+body[data-mode=land] #grab p{margin:2px 0 6px;font-size:15px}
+body[data-mode=land] #chap .ct{font-size:84px}
+body[data-mode=land] #chap .seal{margin-top:8px}
+body[data-mode=land] .ov{gap:7px;padding:10px calc(20px + env(safe-area-inset-right)) 10px calc(20px + env(safe-area-inset-left))}
+body[data-mode=land] .ov h3{display:none}
+body[data-mode=land] .ov h1{font-size:46px!important}
+body[data-mode=land] .ov p{max-width:640px;font-size:12px!important;line-height:1.55}
+body[data-mode=land] #start .lead{display:none}
+body[data-mode=land] .ov .big{padding:6px 34px;font-size:17px;flex-shrink:0}
+body[data-mode=land] .ov small{font-size:11px;margin-top:0!important}
+body[data-mode=land] #chapSel{max-width:none;gap:5px}
+body[data-mode=land] #chapSel button{padding:3px 9px;font-size:11px}
+body[data-mode=land] #chapSel button b{font-size:14px;display:inline;margin-left:5px}
+body[data-mode=land] #rank{font-size:44px}
+body[data-mode=land] #stats{font-size:13px;gap:2px 18px}
+body.touch .ov .big{position:sticky;bottom:2px;z-index:2;flex-shrink:0}
+@media(max-height:760px){body.touch[data-mode=port] .ov{gap:9px;padding:14px 16px}
+body.touch[data-mode=port] .ov h1{font-size:64px!important}
+body.touch[data-mode=port] .ov h3{font-size:14px}
+body.touch[data-mode=port] .ov p{font-size:12px!important;line-height:1.6}
+body.touch[data-mode=port] #chapSel{gap:4px}
+body.touch[data-mode=port] #chapSel button{padding:4px 7px;font-size:11px;letter-spacing:0}
+body.touch[data-mode=port] #chapSel button b{font-size:14px;letter-spacing:2px}
+body.touch[data-mode=port] .ov .big{padding:8px 34px;font-size:17px}}
+@media(max-height:700px){body.touch[data-mode=port] .ph{font-size:clamp(20px,6.4vw,28px)}
+body.touch[data-mode=port] #dock{gap:3px}}
+@media(max-height:310px){body[data-mode=land] #phys{transform:scale(.86);transform-origin:right bottom}
+body[data-mode=land] #start p{line-height:1.4}
+body[data-mode=land] .ov{gap:5px;padding-top:4px;padding-bottom:6px}
+body[data-mode=land] .ov h1{font-size:36px!important}
+body[data-mode=land] .ph{font-size:16.5px;letter-spacing:.02em}}
 </style>
 </head>
 <body>
@@ -276,8 +362,9 @@ body[data-mode=desk] #rate b{font-size:44px}
 <canvas id="cv"></canvas>
 <div id="mvhint">停下腳步才能唸咒</div>
 <div id="garrow"><i>▲</i><span></span></div>
-<div id="phys"><div class="row"><button id="pF"><b>F / 左鍵</b>桃木劍</button><button id="pR"><b>R</b>糯米<span id="riceN"></span></button><button id="pC"><b>C / 右鍵</b>翻滾</button></div><div class="bar"><i id="sta"></i></div><small>氣力</small></div>
-<div id="grab"><h4>被抓住了</h4><p>連按 F（或左鍵）掙脫！</p><div class="bar"><i id="grabBar"></i></div><div class="bar t"><i id="grabT"></i></div></div>
+<div id="phys"><div class="row"><button id="pF"><b class="kb">F / 左鍵</b>桃木劍</button><button id="pR"><b class="kb">R</b>糯米<span id="riceN"></span></button><button id="pC"><b class="kb">C / 右鍵</b>翻滾</button></div><div class="bar"><i id="sta"></i></div><small>氣力</small></div>
+<div id="grab"><h4>被抓住了</h4><p><span class="kb">連按 F（或左鍵）掙脫！</span><span class="tc">快速連點畫面掙脫！</span></p><div class="bar"><i id="grabBar"></i></div><div class="bar t"><i id="grabT"></i></div></div>
+<div id="joy"><div id="knob"></div></div>
 
 <div id="hud">
   <div class="l">
@@ -320,15 +407,15 @@ body[data-mode=desk] #rate b{font-size:44px}
 <div id="start" class="ov">
   <h3>夜行驅邪</h3>
   <h1>敕令</h1>
-  <p>子時已過，有東西跟著你。<br>符紙上的咒語，<b style="color:#f6e3b0">大聲唸出來</b>——<br>在牠踏進法陣之前，把牠送走。</p>
-  <p style="font-size:13px;color:#b8a983">用 <b style="color:#f6e3b0">WASD</b> 移動（Shift 疾行）、滑鼠拖曳或 Q / E 轉視角；<br><b style="color:#f6e3b0">停下腳步</b>才能唸咒。地上亮起紅圈時，快走出範圍！<br>鬼逼近時的應急手段：<b style="color:#f6e3b0">F</b> 桃木劍擊退、<b style="color:#f6e3b0">R</b> 撒糯米定身、<b style="color:#f6e3b0">C</b> 翻滾。<br>但只有咒語能送走牠。危急時唸「<b style="color:#ffd86a">五雷號令</b>」可召天雷，每章補一張雷符。<br>每種鬼都有自己的規矩，留意出場時的提示。</p>
+  <p class="lead">子時已過，有東西跟著你。<br>符紙上的咒語，<b style="color:#f6e3b0">大聲唸出來</b>——<br>在牠踏進法陣之前，把牠送走。</p>
+  <p style="font-size:13px;color:#b8a983"><span class="kb">用 <b style="color:#f6e3b0">WASD</b> 移動（Shift 疾行）、滑鼠拖曳或 Q / E 轉視角；</span><span class="tc"><b style="color:#f6e3b0">左手拇指</b>走路，推到底疾行；<b style="color:#f6e3b0">右手拇指</b>轉視角。</span><br><b style="color:#f6e3b0">停下腳步</b>才能唸咒。地上亮起紅圈時，快走出範圍！<br>鬼逼近時的應急手段：<b class="kb" style="color:#f6e3b0">F </b>桃木劍擊退、<b class="kb" style="color:#f6e3b0">R </b>撒糯米定身、<b class="kb" style="color:#f6e3b0">C </b>翻滾。<br>但只有咒語能送走牠。危急時唸「<b style="color:#ffd86a">五雷號令</b>」可召天雷，每章補一張雷符。<br>每種鬼都有自己的規矩，留意出場時的提示。</p>
   <div id="chapSel"></div>
   <div id="diffSel"></div>
   <div id="rec"></div>
   <div id="warn"></div>
   <button id="go" class="btn big">開始驅邪</button>
   <small id="support"></small>
-  <small style="margin-top:6px"><a href="index.html" style="color:#b8a983">想用手機或較舊的裝置？改玩 2D 版</a></small>
+  <small style="margin-top:6px"><a href="index.html" style="color:#b8a983"><span class="kb">想用較舊的裝置？改玩 2D 版</span><span class="tc">手機跑不順？改玩 2D 版</span></a></small>
 </div>
 
 <div id="end" class="ov hide">
@@ -800,14 +887,14 @@ function newGame(ci){
   $('start').classList.add('hide');$('end').classList.add('hide');fu.className='burnt';
   const first=ORDER.findIndex(o=>o.ci===ci);
   showChap(ci,()=>{if(st.running)spawn(first)});
-  if(!SAVE.tut3){SAVE.tut3=1;persist();setTimeout(()=>{if(st.running)banner('移動','WASD 移動・Shift 疾行・滑鼠拖曳 / Q E 轉視角','停下腳步才能唸咒；點一下畫面可鎖定滑鼠',4800)},3200)}
+  if(!SAVE.tut3){SAVE.tut3=1;persist();setTimeout(()=>{if(st.running)banner('移動',tt('WASD 移動・Shift 疾行・滑鼠拖曳 / Q E 轉視角','左手拇指走路，推到底疾行；右手拇指轉視角'),tt('停下腳步才能唸咒；點一下畫面可鎖定滑鼠','停下腳步才能唸咒'),4800)},3200)}
 }
 
 /* ================= 輸入 ================= */
 let selCh=0;
 $('chapSel').innerHTML=CHAPTERS.map((c,i)=>`<button data-i="${i}" class="${i?'':'sel'}">${c.name.replace('　','')}<b>${c.title}</b></button>`).join('');
 $('chapSel').onclick=e=>{const b=e.target.closest('button');if(!b)return;selCh=+b.dataset.i;[...$('chapSel').children].forEach((x,i)=>x.classList.toggle('sel',i===selCh))};
-function begin(ci){initAudio();if(SR){wantMic=true;setMic('wait')}newGame(ci);if(!SR)setTimeout(()=>$('typed').focus(),300)}
+function begin(ci){initAudio();if(SR){wantMic=true;setMic('wait')}newGame(ci);if(!SR&&!TOUCH)setTimeout(()=>$('typed').focus(),300)}
 $('go').onclick=()=>begin(selCh);
 $('again').onclick=()=>begin(selCh);
 $('menu').onclick=()=>{$('end').classList.add('hide');$('start').classList.remove('hide')};
@@ -821,19 +908,55 @@ $('send').onclick=sendTyped;
 $('typed').addEventListener('keydown',e=>{if(e.key==='Enter')sendTyped()});
 const KM={KeyW:'w',KeyA:'a',KeyS:'s',KeyD:'d',ArrowUp:'w',ArrowDown:'s',ShiftLeft:'shift',ShiftRight:'shift',ArrowLeft:'left',ArrowRight:'right',KeyQ:'q',KeyE:'e'};
 addEventListener('keyup',e=>{const k=KM[e.code];if(k)keys[k]=false});
-addEventListener('blur',()=>{for(const k in keys)keys[k]=false});
-$('typed').addEventListener('focus',()=>{for(const k in keys)keys[k]=false;document.exitPointerLock&&document.exitPointerLock()});
+addEventListener('blur',()=>{for(const k in keys)keys[k]=false;touchEnd()});
+$('typed').addEventListener('focus',()=>{for(const k in keys)keys[k]=false;touchEnd();document.exitPointerLock&&document.exitPointerLock()});
 const glc=$('gl');
-addEventListener('contextmenu',e=>{if(e.target===glc)e.preventDefault()});
-glc.addEventListener('pointerdown',e=>{if(!st.running)return;$('typed').blur();const lk=document.pointerLockElement===glc;if(st.grab){struggle();return}if(e.button===2){roll();return}if(lk){if(e.button===0)swing();return}if(e.pointerType==='mouse'&&glc.requestPointerLock){try{const r=glc.requestPointerLock();if(r&&r.catch)r.catch(()=>{})}catch(_){}}});
+addEventListener('contextmenu',e=>{if(e.target===glc||TOUCH&&e.target!==$('typed'))e.preventDefault()});
+glc.addEventListener('pointerdown',e=>{if(!st.running)return;$('typed').blur();if(e.pointerType==='touch'){touchDown(e);return}const lk=document.pointerLockElement===glc;if(st.grab){struggle();return}if(e.button===2){roll();return}if(lk){if(e.button===0)swing();return}if(e.pointerType==='mouse'&&glc.requestPointerLock){try{const r=glc.requestPointerLock();if(r&&r.catch)r.catch(()=>{})}catch(_){}}});
 addEventListener('pointermove',e=>{
   if(!st.running)return;
-  if(document.pointerLockElement===glc||(e.buttons&1&&e.target===glc)){
+  if(document.pointerLockElement===glc||(e.pointerType!=='touch'&&e.buttons&1&&e.target===glc)){
     camYaw-=e.movementX*.0035;camPitch=clamp(camPitch+e.movementY*.003,.08,1.15);
   }
 });
+/* —— 手機觸控：左側搖桿走路、右側拖曳轉視角 —— */
+var TOUCH=matchMedia('(pointer:coarse)').matches;
+const joy={id:null,x:0,y:0,bx:0,by:0,run:false},look={id:null,x:0,y:0},JR=50;
+const tt=(kb,tc)=>TOUCH?tc:kb;
+document.body.classList.toggle('touch',TOUCH);
+function setTouch(on){if(on===TOUCH)return;TOUCH=on;document.body.classList.toggle('touch',on);touchEnd();resize()}
+function touchEnd(){joyEnd();look.id=null}
+function joyEnd(){joy.id=null;joy.x=joy.y=0;if(joy.run)keys.shift=false;joy.run=false;const j=$('joy');j.classList.remove('on','run');j.style.left=j.style.top=j.style.bottom='';$('knob').style.transform=''}
+function joyMove(x,y){
+  let dx=x-joy.bx,dy=y-joy.by,d=Math.hypot(dx,dy);
+  if(d>JR*1.7){const k=(d-JR*1.7)/d;joy.bx+=dx*k;joy.by+=dy*k;dx-=dx*k;dy-=dy*k;d=JR*1.7} // 手指拉遠時底座跟著走，反向才靈敏
+  const go=d>10;joy.x=go?dx/d:0;joy.y=go?dy/d:0;const run=d>JR*(joy.run?.95:1.15);if(run!==joy.run){joy.run=run;keys.shift=run}
+  const j=$('joy'),k=Math.min(1,JR/(d||1));j.classList.toggle('run',run);j.style.left=joy.bx+'px';j.style.top=joy.by+'px';j.style.bottom='auto';$('knob').style.transform=`translate(${(dx*k).toFixed(1)}px,${(dy*k).toFixed(1)}px)`;
+}
+function touchDown(e){
+  e.preventDefault();if(st.grab){struggle();return}
+  if(joy.id===null&&e.clientX<FW*.46){
+    const j=$('joy'),r=j.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,near=Math.hypot(e.clientX-cx,e.clientY-cy)<JR*1.4; // 按在圈上就以圈心為準，按別處就把圈移過去
+    joy.id=e.pointerId;joy.bx=near?cx:Math.max(e.clientX,JR+8);joy.by=near?cy:Math.min(e.clientY,H-JR-8);j.classList.add('on');joyMove(e.clientX,e.clientY);
+  }else if(look.id===null){look.id=e.pointerId;look.x=e.clientX;look.y=e.clientY}
+}
+addEventListener('pointerdown',e=>{if(e.pointerType==='touch')setTouch(true)},true);
+addEventListener('pointermove',e=>{
+  if(e.pointerId===joy.id)joyMove(e.clientX,e.clientY);
+  else if(e.pointerId===look.id){const dx=e.clientX-look.x,dy=e.clientY-look.y;look.x=e.clientX;look.y=e.clientY;if(st.running){camYaw-=dx*.0075;camPitch=clamp(camPitch+dy*.005,.08,1.15)}}
+});
+for(const n of['pointerup','pointercancel'])addEventListener(n,e=>{if(e.pointerId===joy.id)joyEnd();else if(e.pointerId===look.id)look.id=null});
+// 另一指按著搖桿時，瀏覽器不會送出 click，所以按下就要動作
+for(const[id,f]of[['pF',()=>swing()],['pR',()=>throwRice()],['pC',()=>roll()],['grab',()=>struggle()]]){
+  const b=$(id);b.addEventListener('pointerdown',e=>{b._tp=e.pointerType==='touch';if(!b._tp)return;e.preventDefault();$('typed').blur();b.classList.add('dn');f()});
+  for(const n of['pointerup','pointercancel','pointerleave'])b.addEventListener(n,()=>b.classList.remove('dn'));
+  b.addEventListener('click',e=>{if(b._tp&&e.detail){e.stopImmediatePropagation();e.preventDefault()}},true);
+}
+document.addEventListener('gesturestart',e=>e.preventDefault());
+document.addEventListener('visibilitychange',()=>{if(document.hidden)touchEnd()});
+{let mx=0,key='';const ro=new ResizeObserver(()=>{const k=innerWidth+'x'+MODE,h=$('dock').offsetHeight;if(k!==key){key=k;mx=0}if(h>mx){mx=h;document.documentElement.style.setProperty('--dk',h+'px')}});ro.observe($('dock'))}
 document.addEventListener('keydown',e=>{
-  if(document.activeElement!==$('typed')&&st.running&&KM[e.code]){e.preventDefault();keys[KM[e.code]]=true;if(e.shiftKey)keys.shift=true}
+  if(document.activeElement!==$('typed')&&st.running&&KM[e.code]){e.preventDefault();if(TOUCH&&!matchMedia('(pointer:coarse)').matches)setTouch(false);keys[KM[e.code]]=true;if(e.shiftKey)keys.shift=true}
   if(document.activeElement!==$('typed')&&st.running&&!e.repeat&&!e.ctrlKey&&!e.metaKey){if(e.code==='KeyF'||e.code==='KeyJ'){swing();return}if(e.code==='KeyR'){throwRice();return}if(e.code==='KeyC'){roll();return}}
   const typing=document.activeElement===$('typed');
   const inGame=$('start').classList.contains('hide')&&$('end').classList.contains('hide');
@@ -2061,9 +2184,9 @@ function buildStatic(){if(!glOK)return;buildScene(st.scene);initTex(world);for(l
 function applyRes(){renderer.setPixelRatio(baseDpr(QUAL)*resK);renderer.setSize(FW,H,false);const v=renderer.getDrawingBufferSize(new THREE.Vector2());post.size(v.x,v.y)}
 function resize(){
   DPR=Math.min(devicePixelRatio||1,2);FW=innerWidth;H=innerHeight;W=FW;
-  MODE=(FW>=900&&FW>H*1.25)?'desk':'port';document.body.dataset.mode=MODE;
+  MODE=TOUCH&&FW>H*1.25&&H<560?'land':(FW>=900&&FW>H*1.25)?'desk':'port';document.body.dataset.mode=MODE;
   cv.width=FW*DPR;cv.height=H*DPR;
-  if(glOK){applyRes();camera.aspect=FW/H;camera.fov=baseFov=FW/H<1?74:60;camera.setViewOffset(FW,H,0,Math.round(H*(MODE==='desk'?.1:.17)),FW,H);camera.updateProjectionMatrix();}
+  if(glOK){applyRes();camera.aspect=FW/H;camera.fov=baseFov=FW/H<1?74:60;camera.setViewOffset(FW,H,0,Math.round(H*(MODE==='desk'?.1:MODE==='land'&&H<310?.21:.17)),FW,H);camera.updateProjectionMatrix();}
   fitPhrases();
 }
 
@@ -2091,7 +2214,7 @@ function clearGhost(){
 /* —— 玩家 —— */
 function movePlayer(dt){
   const p=st.pl;
-  let ix=(keys.d?1:0)-(keys.a?1:0),iz=(keys.s?1:0)-(keys.w?1:0);
+  let ix=(keys.d?1:0)-(keys.a?1:0)+joy.x,iz=(keys.s?1:0)-(keys.w?1:0)+joy.y;
   if(!st.running||document.activeElement===$('typed'))ix=iz=0;
   const l=Math.hypot(ix,iz);let tx=0,tz=0;
   if(l){ix/=l;iz/=l;const s=Math.sin(camYaw),c=Math.cos(camYaw),sp=keys.shift?PL_RUN:PL_WALK;tx=(ix*c+iz*s)*sp;tz=(-ix*s+iz*c)*sp}
@@ -2129,7 +2252,7 @@ function chase(g,dt){
       c.pat=pat;c.fed=0;c.seq=pat==='chain'?(SAVE.diff==='hard'||g.d.boss?2:1):0;
       c.zones=mkZones(g,pat);c.phase=1;c.ttMax=c.tt=dd.tele*(pat==='sweep'?1.2:pat==='chain'?.95:1);
       if(AC&&st.sound)osc('sawtooth',150,80,.05,.6);
-      if(!SAVE.tut){SAVE.tut=1;persist();banner('閃避','地上紅圈亮起時，用 WASD 走開，或按 C 翻滾','靠近時也可按 F 揮劍破招',4200)}
+      if(!SAVE.tut){SAVE.tut=1;persist();banner('閃避',tt('地上紅圈亮起時，用 WASD 走開，或按 C 翻滾','紅圈亮起時，左手走開，或按「翻滾」'),tt('靠近時也可按 F 揮劍破招','靠近時也可按「桃木劍」破招'),4200)}
     }
   }else if(c.phase===1){
     c.tt-=dt;
@@ -2325,6 +2448,7 @@ function render3D(dt){
   if(window.__port&&g){const q=window.__port,h=g.h3.position;g.h3.rotation.y=.35;camera.clearViewOffset();camera.position.set(h.x,q*.42,h.z-q*1.02);camera.lookAt(h.x,q*.42,h.z)}
   post.render();
 }
+const oV=new THREE.Vector3();function offView(g){oV.set(g.x,1.2,g.z).project(camera);return oV.z>1||Math.abs(oV.x)>.97} // 手機畫面窄，以實際看不看得到為準
 function updateOverlays(){
   const g=st.ghost,fl=$('fl');
   fl.style.opacity=st.flash>0?(st.flash*.45).toFixed(3):0;fl.style.background=`rgb(${st.flashCol})`;
@@ -2334,7 +2458,7 @@ function updateOverlays(){
   if(g&&st.running&&g.h3){
     const near=1-g.dist;if(near>.6)nv=(near-.6)*1.4*(.6+.4*Math.sin(st.t*8));
     const P=st.pl,dx=g.x-P.x,dz=g.z-P.z,diff=wrapA(Math.atan2(-dx,-dz)-camYaw);
-    if(Math.abs(diff)>.75){arrow=true;ang=-diff}dm=Math.hypot(dx,dz);
+    if(TOUCH?offView(g):Math.abs(diff)>.75){arrow=true;ang=-diff}dm=Math.hypot(dx,dz);
   }
   $('nv').style.opacity=clamp(nv,0,1).toFixed(3);
   const ar=$('garrow');ar.classList.toggle('show',arrow);if(arrow){ar.firstElementChild.style.transform=`rotate(${ang}rad)`;ar.lastElementChild.textContent=dm.toFixed(0)+' m'}
@@ -2391,7 +2515,7 @@ function throwRice(){
 function roll(){
   const h=st.ph,P=st.pl;if(h.roll>0){if(h.roll<.24)h.buf=.3;return}
   if(!canAct())return;if(h.sta<ROLL_COST){note('氣力不足');return}h.buf=0;h.back=false;
-  let ix=(keys.d?1:0)-(keys.a?1:0),iz=(keys.s?1:0)-(keys.w?1:0);let dx,dz;
+  let ix=(keys.d?1:0)-(keys.a?1:0)+joy.x,iz=(keys.s?1:0)-(keys.w?1:0)+joy.y;let dx,dz;
   if(ix||iz){const s=Math.sin(camYaw),c=Math.cos(camYaw);dx=ix*c+iz*s;dz=-ix*s+iz*c}else{const g=ghostUp();if(g){dx=P.x-g.x;dz=P.z-g.z;h.back=true}else{dx=-Math.sin(P.face);dz=-Math.cos(P.face)}}
   const l=Math.hypot(dx,dz)||1;h.rx=dx/l;h.rz=dz/l;h.roll=ROLL_T;h.sw=0;h.sta-=ROLL_COST;P.face=h.back?Math.atan2(h.rx,h.rz):Math.atan2(-h.rx,-h.rz);for(let i=0;i<10;i++)emit(P.x+rnd(-.3,.3),.06,P.z+rnd(-.3,.3),-h.rx*rnd(1,3)+rnd(-1,1),rnd(.4,1.6),-h.rz*rnd(1,3)+rnd(-1,1),.4+Math.random()*.3,[.4,.35,.28]);noise(.3,.12,'lowpass',500,160);
 }
@@ -2672,7 +2796,7 @@ applyDiff();renderDiff();renderRec();
 if(!SR){
   $('mic').textContent='不支援';$('mic').style.opacity='.5';
   $('typed').placeholder='此瀏覽器無語音辨識：在此打字念咒';
-  $('warn').textContent='此瀏覽器不支援語音辨識，將以打字模式進行。要用聲音唸咒，請改用 Chrome 或 Edge。';
+  $('warn').textContent='此瀏覽器不支援語音辨識，將以打字模式進行。要用聲音唸咒，請改用 '+tt('Chrome 或 Edge。','Chrome（Android）或 Safari（iPhone）開啟，不要從聊天軟體裡直接點開。');
 }else if(window.isSecureContext===false){
   $('warn').textContent='目前不是 HTTPS 連線，瀏覽器可能會封鎖麥克風。請改用 https 網址開啟。';
 }
